@@ -1,41 +1,41 @@
 :root {
-    --bg-color: #fafafa;
-    --text-color: #111111;
-    --grid-color: rgba(0, 0, 0, 0.04);
-    --card-bg: #ffffff;
-    --card-border: #e0e0e0;
-    --card-hover: #f5f5f5;
-    --secondary-text: #555555;
-    --button-bg: #000000;
-    --button-text: #ffffff;
-    --button-hover: #333333;
+    --bg-color: #0032a0;
+    --bg-glow: rgba(77, 136, 255, 0.22);
+    --text-color: #ffffff;
+    --card-bg: rgba(255, 255, 255, 0.09);
+    --card-border: rgba(255, 255, 255, 0.22);
+    --card-hover: rgba(255, 255, 255, 0.14);
+    --secondary-text: rgba(255, 255, 255, 0.8);
+    --button-bg: #ffffff;
+    --button-text: #0032a0;
+    --button-hover: #e6eeff;
 }
 
 :root[data-theme="dark"] {
-    --bg-color: #242424;
-    --text-color: #eeeeee;
-    --grid-color: rgba(255, 255, 255, 0.05);
-    --card-bg: #303030;
-    --card-border: #3c3c3c;
-    --card-hover: #3a3a3a;
-    --secondary-text: #a1a1a1;
-    --button-bg: #ffffff;
-    --button-text: #242424;
-    --button-hover: #cccccc;
+    --bg-color: #061a4a;
+    --bg-glow: rgba(26, 75, 184, 0.2);
+    --text-color: #f0f5ff;
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.15);
+    --card-hover: rgba(255, 255, 255, 0.1);
+    --secondary-text: rgba(224, 236, 255, 0.76);
+    --button-bg: #f0f5ff;
+    --button-text: #061a4a;
+    --button-hover: #d6e4ff;
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-        --bg-color: #242424;
-        --text-color: #eeeeee;
-        --grid-color: rgba(255, 255, 255, 0.05);
-        --card-bg: #303030;
-        --card-border: #3c3c3c;
-        --card-hover: #3a3a3a;
-        --secondary-text: #a1a1a1;
-        --button-bg: #ffffff;
-        --button-text: #242424;
-        --button-hover: #cccccc;
+        --bg-color: #061a4a;
+        --bg-glow: rgba(26, 75, 184, 0.2);
+        --text-color: #f0f5ff;
+        --card-bg: rgba(255, 255, 255, 0.06);
+        --card-border: rgba(255, 255, 255, 0.15);
+        --card-hover: rgba(255, 255, 255, 0.1);
+        --secondary-text: rgba(224, 236, 255, 0.76);
+        --button-bg: #f0f5ff;
+        --button-text: #061a4a;
+        --button-hover: #d6e4ff;
     }
 }
 
@@ -47,29 +47,37 @@
 
 body {
     font-family: "Adwaita Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
     background-color: var(--bg-color);
     color: var(--text-color);
     line-height: 1.6;
     
-    /* Grainy noise and grid pattern */
+    /* Grainy Nivea blue background */
     background-image: 
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E"),
-        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-    background-size: 200px 200px, 12px 12px, 12px 12px;
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.22'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 50% 0%, var(--bg-glow), transparent 70%);
+    background-size: 180px 180px, 100% 100%;
     background-position: center top;
+    background-attachment: fixed;
     
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
 .container {
+    position: relative;
+    width: 100%;
     max-width: 640px;
+    min-height: 100vh;
     margin: 0 auto;
-    padding: 80px 24px;
+    padding: 36px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .gallery-container {
+    position: relative;
     max-width: 1400px;
     margin: 0 auto;
     padding: 80px 24px;
@@ -87,7 +95,7 @@ body {
 }
 
 .profile {
-    margin-bottom: 56px;
+    margin-bottom: 32px;
     opacity: 0;
     animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
@@ -100,34 +108,36 @@ body {
 .avatar-container {
     display: flex;
     justify-content: center;
-    margin-bottom: 24px;
+    margin-bottom: 16px;
 }
 
 .avatar {
-    width: 132px;
-    height: 132px;
+    width: 112px;
+    height: 112px;
     border-radius: 50%;
     object-fit: cover;
+    object-position: center 20%;
     background-color: transparent; /* Fallback */
 }
 
 h1 {
     font-size: 28px;
     font-weight: 800; /* Matching GNOME HIG thickness */
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     letter-spacing: -0.03em;
 }
 
 .bio {
-    font-size: 16px;
+    font-size: 15px;
+    line-height: 1.55;
     color: var(--secondary-text);
-    margin-bottom: 16px;
+    margin-bottom: 12px;
 }
 
 .projects h2 {
     font-size: 20px;
     font-weight: 600;
-    margin-bottom: 24px;
+    margin-bottom: 16px;
     letter-spacing: -0.01em;
 }
 
@@ -151,7 +161,7 @@ h1 {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 32px 24px 24px;
+    padding: 24px 20px 20px;
     background-color: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 16px;
@@ -186,13 +196,13 @@ h1 {
 }
 
 .project-icon {
-    width: 96px;
-    height: 96px;
+    width: 84px;
+    height: 84px;
     border-radius: 16px;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-bottom: 24px;
+    margin-bottom: 16px;
 }
 
 .project-card h3 {
@@ -204,7 +214,7 @@ h1 {
 .project-card p {
     font-size: 14px;
     color: var(--secondary-text);
-    margin-bottom: 24px;
+    margin-bottom: 16px;
     flex-grow: 1;
 }
 
@@ -248,8 +258,8 @@ h1 {
 }
 
 .theme-toggle {
-    position: absolute;
-    top: 24px;
+    position: fixed;
+    bottom: 24px;
     right: 24px;
     background: none;
     border: none;
